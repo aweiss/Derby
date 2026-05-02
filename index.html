@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>2026 Derby Pool Assigner</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-slate-100 min-h-screen p-4 font-sans">
+    <div class="max-w-md mx-auto bg-white rounded-xl shadow-lg p-6 border-t-8 border-rose-700">
+        <h1 class="text-2xl font-bold text-center text-slate-800 mb-2">🏇 2026 Derby Randomizer</h1>
+        <p class="text-xs text-center text-slate-500 mb-6 uppercase tracking-widest">Top 16 Horses Only</p>
+
+        <div class="space-y-4">
+            <label class="block text-sm font-semibold text-slate-700">Enter 8 Participant Names:</label>
+            <textarea id="namesInput" rows="5" class="w-full p-3 border border-slate-300 rounded-lg text-sm focus:ring-2 focus:ring-rose-500 focus:outline-none" placeholder="Enter one name per line..."></textarea>
+            
+            <button onclick="assignHorses()" class="w-full bg-rose-700 hover:bg-rose-800 text-white font-bold py-3 rounded-lg transition-all shadow-md active:scale-95">
+                🔀 Run Random Draw
+            </button>
+        </div>
+
+        <div id="results" class="mt-8 hidden">
+            <h2 class="text-lg font-bold text-slate-800 mb-4 border-b pb-2">Official Assignments</h2>
+            <div id="tableContent" class="space-y-3"></div>
+            <p class="text-center text-sm text-slate-400 mt-6 italic">Post Time: 6:57 PM ET</p>
+        </div>
+    </div>
+
+    <script>
+        const horses = [
+            "Renegade (4-1)", "Commandment (5-1)", "So Happy (5-1)", "Further Ado (6-1)",
+            "Chief Wallabee (6-1)", "The Puma (8-1)", "Emerging Market (9-1)", "Danon Bourbon (14-1)",
+            "Potente (19-1)", "Wonder Dean (20-1)", "Great White (22-1)", "Incredibolt (24-1)",
+            "Golden Tempo (25-1)", "Litmus Test (26-1)", "Right To Party (29-1)", "Albus (30-1)"
+        ];
+
+        function assignHorses() {
+            const input = document.getElementById('namesInput').value.trim();
+            const names = input.split('\n').filter(n => n.trim() !== "");
+
+            if (names.length !== 8) {
+                alert(`Please enter exactly 8 names. You currently have ${names.length}.`);
+                return;
+            }
+
+            // Shuffle horses
+            let shuffled = [...horses].sort(() => Math.random() - 0.5);
+            
+            const resultsDiv = document.getElementById('results');
+            const tableContent = document.getElementById('tableContent');
+            tableContent.innerHTML = "";
+
+            names.forEach((name, index) => {
+                const h1 = shuffled[index * 2];
+                const h2 = shuffled[index * 2 + 1];
+                
+                const row = document.createElement('div');
+                row.className = "flex justify-between items-center p-3 bg-slate-50 rounded-lg border-l-4 border-rose-500";
+                row.innerHTML = `
+                    <span class="font-bold text-slate-700">${name}</span>
+                    <div class="text-right">
+                        <div class="text-xs text-rose-700 font-medium">${h1}</div>
+                        <div class="text-xs text-rose-700 font-medium">${h2}</div>
+                    </div>
+                `;
+                tableContent.appendChild(row);
+            });
+
+            resultsDiv.classList.remove('hidden');
+        }
+    </script>
+</body>
+</html>
